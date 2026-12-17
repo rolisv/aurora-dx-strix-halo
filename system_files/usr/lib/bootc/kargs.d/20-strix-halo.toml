@@ -1,0 +1,6 @@
+kargs = [
+  "iommu=pt",
+  "amdgpu.gttsize=49152",
+  "ttm.pages_limit=12582912",
+]
+match-architectures=["x86_64"]
