@@ -16,7 +16,6 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - name: Prune old GHCR versions and orphaned cosign tags
         uses: dataaxiom/ghcr-cleanup-action@v1
         with:
