@@ -1,0 +1,30 @@
+name: GHCR Cleanup
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+      older_than:
+        type: string
+        default: "15 days"
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prune old GHCR versions and orphaned cosign tags
+        uses: dataaxiom/ghcr-cleanup-action@v1
+        with:
+          packages: "rolisv/image-aurora-dx-strix-halo"
+          token: ${{ secrets.GHCR_CLEANUP_TOKEN }}
+          exclude-tags: "latest"
+          delete-tags: "sha256-*.sig,sha256-*.att"
+          delete-orphaned-images: true
+          older-than: ${{ github.event_name == 'schedule' && '15 days' || inputs.older_than }}
+          keep-n-tagged: 5
+          dry-run: ${{ github.event_name == 'schedule' && 'true' || inputs.dry_run }}
