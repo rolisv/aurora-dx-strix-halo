@@ -253,6 +253,8 @@ This does not make your image faster to download, just provides better resumabil
 #### `just rechunk`
 Rechunks the existing Image with [chunkah](https://github.com/coreos/chunkah).
 
+In CI, this step is opt-in via the repository variable `ENABLE_RECHUNK`: set it to `true` in repository settings → Secrets and variables → Actions → Variables to enable chunkah rechunking. If unset or set to any value other than `true`, the rechunk step is skipped.
+
 ```bash
 just rechunk $target_image $tag
 ```
